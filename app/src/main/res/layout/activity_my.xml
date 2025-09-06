@@ -13,37 +13,40 @@
         android:id="@+id/bg"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:scaleType="fitCenter"
+        android:scaleType="fitXY"
         android:src="@drawable/myall"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="1.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="1.0" />
+        app:layout_constraintVertical_bias="1.0"
+        />
 
     <!-- 相对于父容器中心偏右偏下的图标 -->
 
-    <ImageView
-        android:id="@+id/homePage"
-        android:layout_width="42dp"
-        android:layout_height="42dp"
-        android:layout_marginStart="28dp"
-        android:layout_marginBottom="4dp"
-        android:src="@drawable/homepageun"
+    <View
+        android:id="@+id/btn_go_main"
+        android:layout_width="84dp"
+        android:layout_height="64dp"
+        android:layout_gravity="bottom|start"
+        android:background="?android:selectableItemBackgroundBorderless"
+        android:clickable="true"
+        android:focusable="true"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"/>
 
-    <ImageView
+
+    <View
         android:id="@+id/myCollection"
-        android:layout_width="70dp"
-        android:layout_height="70dp"
-        android:src="@drawable/mymycollection"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintHorizontal_bias="0.645"
         app:layout_constraintVertical_bias="0.335" />
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>

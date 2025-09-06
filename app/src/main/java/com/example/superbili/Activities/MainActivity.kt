@@ -1,7 +1,6 @@
 package com.example.superbili.Activities
 
 import android.app.Activity
-import android.content.Context
 import android.content.Intent
 import android.content.res.Resources
 import android.graphics.Canvas
@@ -13,10 +12,8 @@ import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.view.ViewGroup
-import android.view.WindowManager
 import android.widget.EditText
 import android.widget.ImageView
-import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
@@ -25,7 +22,6 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
-import androidx.core.view.updatePadding
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.GridLayoutManager
 import com.example.superbili.R
@@ -148,10 +144,11 @@ class MainActivity : AppCompatActivity() {
         }
 
         binding.navUpdata.setOnClickListener {
-            val intent=Intent(this, UpdataActivity::class.java)
+            val intent=Intent(this, UpdateActivity::class.java)
             intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             launcher.launch(intent)
             overridePendingTransition(0, 0)
+            finish()
         }
         setupDatabase()
         setupSearchView()  // Now works fine as it's a member function
@@ -237,10 +234,12 @@ class MainActivity : AppCompatActivity() {
 
 
         binding.navMine.setOnClickListener(){
-            val intent=Intent(this, MyActivity::class.java)
-            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-            launcher.launch(intent)
+            val intent = Intent(this, MyActivity::class.java)
+            startActivity(intent)
             overridePendingTransition(0, 0)
+            finish() // 关闭 MainActivity，防止返回
+
+
         }
 
 binding.search2.setOnClickListener(){

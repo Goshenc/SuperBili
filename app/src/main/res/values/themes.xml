@@ -11,7 +11,7 @@
 
 
     <style name="Theme.CreateFolder" parent="Base.Theme.SuperBili">
-        <item name="colorPrimary">@android:color/white</item>
+        <item name="colorPrimary">@color/pink</item>
         <item name="colorPrimaryVariant">@android:color/white</item>
         <item name="android:statusBarColor">@android:color/white</item>
         <item name="android:textColorPrimary">@android:color/black</item>  <!-- 确保文字颜色为黑色 -->

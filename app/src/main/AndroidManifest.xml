@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
+
     <uses-feature
         android:name="android.hardware.camera"
         android:required="false" />
-    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
 
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
@@ -21,11 +22,8 @@
         tools:ignore="ScopedStorage" />
     <uses-permission
         android:name="android.permission.READ_EXTERNAL_STORAGE"
-        android:maxSdkVersion="32"
-        />
+        android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-
-
 
     <application
         android:allowBackup="true"
@@ -38,16 +36,24 @@
         android:theme="@style/Theme.SuperBili"
         tools:targetApi="31">
         <activity
+            android:name=".Activities.FullscreenPlayerActivity"
+            android:exported="false"
+            android:theme="@style/DetailActivityStyle"/>
+        <activity
+            android:name=".Activities.VideoPlayerActivity"
+            android:exported="false"
+            android:theme="@style/DetailActivityStyle"/>
+
+        <activity
             android:name=".Activities.HygActivity"
             android:exported="false" />
         <activity
-            android:name=".Activities.UpdataActivity"
+            android:name=".Activities.UpdateActivity"
             android:exported="false" />
         <activity
             android:name=".Activities.CreateFolderActivity"
             android:exported="false"
-            android:theme="@style/Theme.CreateFolder"/>
-
+            android:theme="@style/Theme.CreateFolder" />
         <activity
             android:name=".Activities.CollectionDetailActivity"
             android:exported="false" />
@@ -62,7 +68,8 @@
             android:exported="false" />
         <activity
             android:name=".Activities.MyActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:launchMode="singleTask" />
         <activity
             android:name=".Activities.DetailActivity"
             android:exported="false"
@@ -76,10 +83,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
-
-
-
 
         <provider
             android:name="androidx.core.content.FileProvider"

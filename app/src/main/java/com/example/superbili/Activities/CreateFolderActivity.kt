@@ -122,16 +122,14 @@ binding.coverRow.setOnClickListener(){
                         // cameraLauncher.launch(intent)
                     }
                     1 -> {
-                        // TODO: 打开系统图库
+
                         selectLocalImage()
-                        Toast.makeText(this, "点击了 图库", Toast.LENGTH_SHORT).show()
                         // val intent = Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
                         // galleryLauncher.launch(intent)
                     }
                     2 -> {
-                        // TODO: 打开“网络图片”界面
+
                         showUrlInputDialog()
-                        Toast.makeText(this, "点击了 网络图片", Toast.LENGTH_SHORT).show()
                         // startActivity(Intent(this, NetworkImageActivity::class.java))
                     }
                 }

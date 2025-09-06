@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root_constraint"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/black">
+
+    <!-- 全屏播放器 -->
+    <androidx.media3.ui.PlayerView
+        android:id="@+id/fullscreen_player_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:use_controller="false" />
+
+    <LinearLayout
+        android:id="@+id/topControlPanel"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:orientation="horizontal"
+        android:background="@android:color/transparent"
+        android:padding="8dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_marginTop="10dp">
+
+        <ImageButton
+            android:id="@+id/btn_play_back"
+            android:layout_width="25dp"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:background="@android:color/transparent"
+            android:src="@drawable/back"/>
+<TextView
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:textColor="@color/white"
+    android:text="3800万粉的“龙界顶流” 奶龙如何从深圳火到全国？"
+    android:layout_marginStart="10dp"
+    android:textSize="18sp"
+
+    />
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1"/>
+        <ImageButton
+            android:id="@+id/btn_play_more"
+            android:layout_width="25dp"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:background="@android:color/transparent"
+            android:src="@drawable/morewhite"
+            android:layout_marginEnd="10dp"
+            />
+    </LinearLayout>
+    <!-- 自定义控制层，浮在视频底部 -->
+    <!-- 原本的 control_panel 改成下面这样： -->
+    <!-- 自定义控制层，浮在视频底部 -->
+    <LinearLayout
+        android:id="@+id/control_panel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@android:color/transparent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_marginBottom="3dp"
+        android:padding="8dp">
+
+        <!-- 第一行：全宽的 SeekBar -->
+        <SeekBar
+            android:id="@+id/seek_bar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:thumbTint="#FFFFFF"
+            android:progressTint="@color/pink"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="10dp" />
+
+        <!-- 第二行：使用 ConstraintLayout 来实现 左·中·右 布局 -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp">
+
+            <!-- 播放/暂停 按钮，靠左 -->
+            <ImageButton
+                android:id="@+id/btn_play_pause"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@android:color/transparent"
+                android:src="@drawable/play"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                android:layout_marginStart="12dp" />
+            <ImageButton
+                android:id="@+id/btn_danmu"
+                android:layout_width="30dp"
+                android:layout_height="22dp"
+                android:scaleType="fitXY"
+                android:background="@android:color/transparent"
+                android:src="@drawable/danmu"
+                app:layout_constraintStart_toEndOf="@id/btn_play_pause"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                android:layout_marginStart="12dp" />
+            <ImageButton
+                android:id="@+id/btn_danmusetting"
+                android:layout_width="33dp"
+                android:layout_height="30dp"
+                android:scaleType="fitXY"
+                android:background="@android:color/transparent"
+                android:src="@drawable/danmusetting"
+                app:layout_constraintStart_toEndOf="@id/btn_danmu"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                android:layout_marginStart="12dp" />
+
+            <!-- 最小化 按钮，靠右 -->
+            <ImageButton
+                android:id="@+id/btn_minimizescreen"
+                android:layout_width="25dp"
+                android:layout_height="25dp"
+                android:background="@android:color/transparent"
+                android:src="@drawable/minimize"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                android:layout_marginEnd="12dp" />
+
+            <!-- 中间的输入框，水平居中 -->
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/danmuBox"
+                android:layout_width="0dp"
+                android:layout_height="35dp"
+                android:hint="发个友善的弹幕见证当下"
+                android:textColor="@color/gray_darker"
+                android:textSize="15sp"
+                android:textColorHint="@color/gray_darker"
+                android:gravity="center_vertical"
+                android:drawableStart="@drawable/search2"
+                android:drawablePadding="10dp"
+                android:background="@drawable/searchbox_background"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                app:layout_constraintStart_toEndOf="@id/btn_danmusetting"
+                app:layout_constraintEnd_toStartOf="@id/btn_minimizescreen"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintHorizontal_bias="0.5"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

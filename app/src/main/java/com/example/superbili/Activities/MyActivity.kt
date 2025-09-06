@@ -3,6 +3,7 @@ package com.example.superbili.Activities
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
@@ -29,13 +30,13 @@ class MyActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-        binding.homePage.setOnClickListener(){
-            val intent=Intent(this, MainActivity::class.java)
+        findViewById<View>(R.id.btn_go_main).setOnClickListener {
+            intent=Intent(this,MainActivity::class.java)
             intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             startActivity(intent)
             overridePendingTransition(0, 0)
+        }
 
-                  }
 
         binding.myCollection.setOnClickListener(){
             val intent=Intent(this, CollectActivity::class.java)
